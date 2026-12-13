@@ -1,0 +1,248 @@
+#encyclopedia-view {
+  padding: 16px 0;
+  scroll-margin-top: 72px;
+}
+#encyclopedia-view > .collection-heading {
+  align-items: center;
+  padding: 0;
+  margin: 0 0 10px;
+  border: 0;
+}
+#encyclopedia-title {
+  font: bold 23px/1.45 var(--display);
+  color: var(--ink);
+}
+#encyclopedia-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+#encyclopedia-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 12px;
+  border: 0;
+}
+#encyclopedia-toolbar > .field {
+  display: block;
+  min-width: 0;
+  flex: 1 1 32%;
+  margin: 0;
+}
+#encyclopedia-toolbar .encyclopedia-type-field {
+  flex: 0 0 110px;
+  order: -1;
+}
+#encyclopedia-toolbar .field > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#encyclopedia-toolbar .select-proxy-trigger,
+#encyclopedia-toolbar .catalogue-search {
+  height: 44px;
+  margin: 0;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background: var(--paper);
+  box-shadow: none;
+}
+#encyclopedia-toolbar .select-proxy-trigger { padding-left: 12px; font-size: 14px; }
+#encyclopedia-toolbar .select-proxy-list {
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  box-shadow: 0 5px 16px #40241518;
+  background: var(--paper);
+}
+#encyclopedia-toolbar .select-proxy-option { min-height: 42px; color: var(--ink); }
+#encyclopedia-toolbar .select-proxy-option[aria-selected=true] {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+#encyclopedia-view .character-filter-button,
+#encyclopedia-view .character-sort-button {
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 6px;
+  color: var(--field-label);
+}
+#encyclopedia-toolbar .catalogue-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 calc(100% - 118px);
+  min-width: 0;
+  gap: 7px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+#encyclopedia-toolbar .catalogue-search:focus-within { border-color: var(--teal); }
+#encyclopedia-search {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-size: 16px;
+}
+#encyclopedia-search::placeholder { font-size: 13px; }
+#encyclopedia-view .character-filter-bar {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  flex-wrap: wrap;
+}
+#encyclopedia-view .character-filter-button {
+  min-height: 36px;
+  flex: 1 1 0;
+  white-space: nowrap;
+}
+#encyclopedia-view .character-filter-button.is-active {
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  font-weight: 650;
+}
+#encyclopedia-view .character-sort-bar {
+  display: flex;
+  border-top: 1px solid var(--line);
+  margin: 6px 0 4px;
+  padding: 0;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#encyclopedia-view .character-sort-button.is-active { color: var(--teal); font-weight: 650; }
+#encyclopedia-view .character-sort-label { display: none; }
+#encyclopedia-list {
+  display: grid;
+  align-items: start;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#encyclopedia-list [data-encyclopedia-record-id] {
+  background: var(--paper);
+  margin: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+#encyclopedia-list :is([open], .is-target) { border-color: var(--accent-border); }
+#encyclopedia-list :is(.character-card-summary, .encyclopedia-card-summary) {
+  cursor: pointer;
+  gap: 6px;
+  min-height: 58px;
+}
+#encyclopedia-list .character-card-summary { padding-right: 32px; }
+#encyclopedia-list .character-card-summary::after { right: 10px; font-size: 19px; color: var(--teal); }
+#encyclopedia-list :is(.character-card-title h3, .encyclopedia-card-heading strong) {
+  font-size: 16px;
+  color: var(--ink);
+}
+#encyclopedia-list .character-card-title { flex-shrink: 0; }
+#encyclopedia-list :is(.character-card-meta, .encyclopedia-card-meta) {
+  color: var(--field-label);
+  line-height: 1.5;
+  white-space: normal;
+  font-size: 13px;
+}
+#encyclopedia-list .encyclopedia-card-title-line { flex-wrap: wrap; gap: 5px; }
+#encyclopedia-list .encyclopedia-card-badge {
+  background: var(--amber-soft);
+  color: #82501a;
+  border-radius: 4px;
+  font-size: 12px;
+}
+#encyclopedia-list .encyclopedia-card-action { gap: 0; }
+#encyclopedia-list [data-encyclopedia-favorite] {
+  color: #978b80;
+  width: 40px;
+  height: 42px;
+}
+#encyclopedia-list [data-encyclopedia-favorite].is-favorite { color: var(--teal); }
+#encyclopedia-list .encyclopedia-card-detail-button { min-height: 42px; }
+#encyclopedia-list .encyclopedia-card-detail {
+  padding: 12px;
+  background: transparent;
+}
+#encyclopedia-list .encyclopedia-card-detail p,
+#encyclopedia-list .character-card-detail p { font-size: 14px; line-height: 1.65; }
+#encyclopedia-list > .empty-collection { grid-column: 1 / -1; }
+#wudao-guide {
+  margin: 0 0 12px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--teal);
+  font-size: 13px;
+  color: var(--field-label);
+}
+#wudao-guide p, .wudao-entry p {
+  margin: 0;
+  line-height: 1.7;
+}
+#wudao-rule { font-weight: 600; color: var(--ink); }
+.wudao-entry { padding: 4px 14px 14px; }
+.wudao-entry header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.wudao-entry header > span { color: var(--teal-dark); font-size: 13px; }
+.wudao-entry header > .wudao-exclusive { color: #82501a; }
+.wudao-entry button { margin: 0 -8px 0 auto; flex-shrink: 0; }
+.wudao-entry p { font-size: 14px; color: var(--ink); }
+.martial-actions { color: var(--ink); }
+.martial-actions p { margin: 4px 0; line-height: 1.65; font-size: 14px; }
+.martial-step { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.martial-step:last-child { padding-bottom: 0; border-bottom: 0; }
+.martial-step-title { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.martial-step-title span { font-size: 13px; color: var(--field-label); }
+.martial-trigger, .martial-hits b { color: var(--teal-dark); }
+.martial-hits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+  padding: 8px 0;
+  margin: 6px 0;
+  background: var(--teal-soft);
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.martial-hits li { display: grid; justify-items: center; gap: 1px; font-size: 12px; }
+.martial-hits b { font-size: 16px; }
+.martial-hits small { color: var(--field-label); font-size: 12px; }
+@media (min-width: 880px) {
+  .app-shell:has(#encyclopedia-view:not([hidden])) { width: min(100% - 36px, 1140px); }
+  #encyclopedia-view { padding-top: 0; }
+  #encyclopedia-toolbar .catalogue-search { flex: 1 1 300px; order: 1; }
+  #encyclopedia-toolbar > .field { flex: 0 1 155px; }
+  #encyclopedia-list:has([data-encyclopedia-record-id]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  #encyclopedia-detail-view { max-width: 800px; margin-inline: auto; }
+
+}
+@media (max-width: 360px) {
+  #encyclopedia-toolbar button, #encyclopedia-view .character-sort-button { font-size: 12px; }
+
+}
+@media (hover: hover) {
+  #encyclopedia-toolbar .select-proxy-trigger:hover, #encyclopedia-view .character-sort-button:hover { color: var(--teal); }
+  #encyclopedia-list [data-encyclopedia-record-id]:hover { border-color: var(--accent-border); }
+
+}
